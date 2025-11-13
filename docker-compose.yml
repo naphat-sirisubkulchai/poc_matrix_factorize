@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  matrix-factorization:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: matrix-factorization-service
+    ports:
+      - "8000:8000"
+    environment:
+      - DATA_FILE_PATH=mockdata.json
+      - N_COMPONENTS=10
+      - FACTORIZATION_METHOD=nmf
+    volumes:
+      - ./mockdata.json:/app/mockdata.json:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,httpx; sys.exit(0 if httpx.get('http://localhost:8000/api/v1/health', timeout=5).status_code==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - matrix-factorization-network
+
+networks:
+  matrix-factorization-network:
+    driver: bridge
