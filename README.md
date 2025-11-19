@@ -405,14 +405,3 @@ Extend `MatrixFactorizationEngine.find_similar_customers()` to use different dis
 - Reduce `top_k` parameter for faster queries
 - Pre-compute similarities for frequent customers
 
-## License
-
-[Your License Here]
-
-## Contributing
-
-[Your Contributing Guidelines Here]
-
-## Contact
-
-[Your Contact Information Here]
